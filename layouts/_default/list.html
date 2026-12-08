@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<div class="cards">
+  {{ range .Pages.ByWeight }}
+  <article class="card">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Params.summary }}</p>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

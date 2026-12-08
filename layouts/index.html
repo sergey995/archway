@@ -1,0 +1,69 @@
+{{ define "main" }}
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>От BIOS до рабочего стола — <em>понятные гайды по Arch Linux</em></h1>
+    <p>Пошаговые инструкции, шпаргалки по командам и разборы того, что ломается после обновлений.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/guides/ustanovka-arch/">Начать установку</a>
+      <a class="btn btn-ghost" href="/cheatsheets/">Шпаргалки</a>
+    </div>
+  </div>
+  <pre class="terminal"><code><span class="t-comment"># ставим базу и ядро</span>
+pacman -S linux linux-firmware base-devel
+<span class="t-comment"># генерируем fstab</span>
+genfstab -U /mnt &gt;&gt; /mnt/etc/fstab
+<span class="t-comment"># и уходим в chroot</span>
+arch-chroot /mnt</code></pre>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Якорные гайды</h2>
+    <a class="link-more" href="/guides/">Все гайды →</a>
+  </div>
+  <div class="cards">
+    {{ range first 6 (where site.RegularPages "Section" "guides").ByWeight }}
+    <article class="card">
+      <div class="card-tag">{{ .Params.tag }}</div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Params.summary }}</p>
+      <div class="card-meta">
+        <span class="checked">Проверено: {{ .Params.lastChecked }}</span>
+        <span>{{ .ReadingTime }} мин</span>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Шпаргалки</h2>
+    <a class="link-more" href="/cheatsheets/">Все шпаргалки →</a>
+  </div>
+  <div class="cards cards-4">
+    {{ range (where site.RegularPages "Section" "cheatsheets").ByWeight }}
+    <article class="card card-small">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Params.summary }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Breaking changes</h2>
+    <a class="link-more" href="/news/">Архив →</a>
+  </div>
+  {{ range first 1 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+  <div class="callout">
+    <div class="callout-title">⚠ {{ .Title }}</div>
+    <p>{{ .Params.summary }}</p>
+    <a class="link-more" href="{{ .RelPermalink }}">Что делать →</a>
+  </div>
+  {{ end }}
+</section>
+
+{{ end }}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lastChecked }}
+  <div class="post-meta">Обновлено и проверено: {{ . }}</div>
+  {{ end }}
+  {{ .Content }}
+  {{ partial "comments.html" . }}
+</article>
+{{ end }}

@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="{{ .Site.BaseURL }}">
+      <span class="logo-mark">A</span> Arch<span class="logo-accent">Way</span>
+    </a>
+    <nav class="nav">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <div class="header-right">
+      <input class="search" type="search" placeholder="Поиск по гайдам…">
+      <a class="btn" href="#">Войти</a>
+    </div>
+  </div>
+</header>
