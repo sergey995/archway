@@ -2,7 +2,7 @@ baseURL = 'https://sergey995/archway/'
 languageCode = 'ru-ru'
 defaultContentLanguage = 'ru'
 title = 'ArchWay'
-theme = ''
+
 
 [params]
   description = 'Практические гайды по Arch Linux: от установки до тонкой настройки'
